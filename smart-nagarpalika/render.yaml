@@ -1,0 +1,50 @@
+# Render Blueprint for the API (Dashboard > New > Blueprint, then pick this repository).
+# Values marked "sync: false" are secrets: Render asks for them when the blueprint is created.
+services:
+  - type: web
+    name: smart-nagarpalika-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --filter backend
+    startCommand: pnpm --filter backend start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      # The Vercel URL of the frontend, e.g. https://smart-nagarpalika.vercel.app (comma-separate several origins)
+      - key: CLIENT_URL
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Kathmandu
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_SECURE
+        value: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: REMINDER_CRON
+        value: 0 18 * * *
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: smart-nagarpalika/complaints

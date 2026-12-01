@@ -1,0 +1,18 @@
+{
+  "name": "smart-nagarpalika",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Smart Nagarpalika: Ward & Route-Wise Waste Management System (MERN)",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "seed": "pnpm --filter backend seed",
+    "build": "pnpm --filter frontend build",
+    "start": "pnpm --filter backend start"
+  },
+  "packageManager": "pnpm@11.5.0",
+  "engines": {
+    "node": ">=22"
+  }
+}
